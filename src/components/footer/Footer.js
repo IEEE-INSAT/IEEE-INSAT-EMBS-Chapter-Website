@@ -1,7 +1,7 @@
 import React from "react";
 import "./footer.css";
-import logoblack from "./logo_bleu.png";
-import logowhite from "./logo_blanc.png";
+import logoblack from "../../assets/logos/embs_horizontal_color.png"; // light theme
+import logowhite from "../../assets/logos/embs_insat_sb_white.png"; // dark theme
 import { MdLocationOn, MdMailOutline } from "react-icons/md";
 import { FiPhoneCall } from "react-icons/fi";
 import { FaQuestionCircle } from "react-icons/fa";
@@ -12,10 +12,7 @@ const Footer = (props) => {
     <footer className="footer-section">
       <div className="wrapper">
         <div className="footer-col">
-          <img src={theme === "light" ? logoblack : logowhite} alt="" />
-          <p className="footer-col-desc footerNav">
-             " If you think you have the passion, attitude and capability to join us, don't hesitate "
-          </p>
+          <img src={theme === "light" ? logoblack : logowhite} alt="IEEE EMBS INSAT Student Branch" />
         </div>
 
         <div className="footer-col">

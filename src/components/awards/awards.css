@@ -1,0 +1,92 @@
+.awards-section {
+  margin-bottom: 4rem;
+}
+
+.award-card {
+  width: 340px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.award-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.award-media {
+  position: relative;
+  height: 210px;
+}
+.award-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.award-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  color: var(--embs-lilac);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(236, 166, 244, 0.35), transparent 55%),
+    radial-gradient(circle at 20% 90%, rgba(119, 37, 131, 0.6), transparent 60%),
+    var(--bg-3);
+}
+.award-placeholder svg {
+  filter: drop-shadow(0 0 25px rgba(236, 166, 244, 0.55));
+}
+.award-year {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, var(--embs-violet), var(--embs-seance));
+  box-shadow: var(--glow);
+}
+
+.award-body {
+  padding: 1.3rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  white-space: normal;
+}
+.award-title {
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+.award-org {
+  color: var(--embs-viking);
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.award-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 480px) {
+  .award-card {
+    width: 280px;
+  }
+}

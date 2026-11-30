@@ -2,13 +2,8 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  cursor: none;
 }
 
 html {
-  font-family: 'Poppins' , Arial, Helvetica, sans-serif;
- 
-}
-html > *{
-  background-image: url(/background.jpg);
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
 }

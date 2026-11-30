@@ -1,0 +1,54 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0 2rem;
+  /* fade the cards in/out at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation-name: marquee-left-to-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* stop while the cursor (or a finger) is on the strip */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* margin instead of gap so that -50% is exactly one copy of the list */
+.marquee-item {
+  flex: 0 0 auto;
+  margin-right: 1.5rem;
+}
+
+@keyframes marquee-left-to-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* few items: just centre them */
+.marquee-static {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1.5rem 1rem 2rem;
+}
+.marquee-static .marquee-item {
+  margin: 0 0.75rem 1.5rem;
+}
+
+/* people who ask their system for less motion can scroll by hand */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

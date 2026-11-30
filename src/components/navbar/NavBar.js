@@ -2,16 +2,15 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import Burger from "./Burger";
 import ContextNavProvider from "./ContextNav";
-import logoBlue from "./embs_bleu.png";
-import logoblack from "./embs_blanc.png";
-import logowhite from "./embs_noir.png";
+import logoBlue from "../../assets/logos/embs_horizontal_color.png"; // light theme, after scrolling
+import logoblack from "../../assets/logos/embs_horizontal_white.png"; // light theme, over the banner photo
+import logowhite from "../../assets/logos/embs_horizontal_white.png"; // dark theme
 import { Link } from "react-router-dom";
 
 const Nav = styled.nav`
   width: 100%;
   height: ${({ posit }) => (posit ? "4.7rem" : "6.3rem")};
   padding: 0 1rem;
-  border-bottom: 2px solid #f1f1f1;
   display: fixe;
   justify-content: space-between;
   position: fixed;
@@ -21,19 +20,12 @@ const Nav = styled.nav`
   /* background-color: ${(props) =>
     props.posit ? "#fff" : "rgba(0, 0, 0, 0)"}; */
   
-  background-color: ${(
-    props
-  ) =>
-    props.posit
-      ? props.theme === "light"
-        ? "#7da7d9"
-        : "#333"
-      : "rgba(0, 0, 0, 0)"};
-  border-color: transparent;
-  box-shadow: ${(props) =>
-    props.posit
-      ? "0 1px 3px 0 rgba(0, 0, 0, 0.16), 0 1px 3px 0 rgba(0, 0, 0, 0.12)"
-      : null};
+  /* transparent over the hero, frosted dark glass once you scroll */
+  background-color: ${(props) => (props.posit ? "rgba(13, 10, 28, 0.72)" : "rgba(0, 0, 0, 0)")};
+  backdrop-filter: ${(props) => (props.posit ? "blur(14px) saturate(140%)" : "none")};
+  -webkit-backdrop-filter: ${(props) => (props.posit ? "blur(14px) saturate(140%)" : "none")};
+  border-bottom: 1px solid ${(props) => (props.posit ? "rgba(236, 166, 244, 0.14)" : "transparent")};
+  box-shadow: ${(props) => (props.posit ? "0 10px 30px -15px rgba(0, 0, 0, 0.8)" : "none")};
 
   transition: all 0.3s ease-in-out;
 `;
