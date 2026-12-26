@@ -1,0 +1,24 @@
+# OPTIONAL. Not uploaded. The site works without it: every page has its own index.html.
+# If the server is Apache and allows .htaccess files, this makes the site faster (compression and caching)
+# and shows Home for unknown addresses. To try it: copy this file to public/.htaccess, deploy,
+# and open the site. If any page shows "500 Internal Server Error", delete public/.htaccess and deploy again.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # files in /assets have a new name each time they change: they can be kept for a year
+  <FilesMatch "\.(js|css|woff2)$">
+    ExpiresDefault "access plus 1 year"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|mp3)$">
+    ExpiresDefault "access plus 1 month"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>

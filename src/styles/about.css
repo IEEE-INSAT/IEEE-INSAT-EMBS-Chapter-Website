@@ -1,0 +1,212 @@
+/* About us. Everything here stays inside .about, so it cannot change the other pages. */
+.about{position:relative;overflow:clip;background:linear-gradient(#1a0826,#2a0f3a 22%,#1f0b30 45%,#2a0f3a 68%,#1a0826 88%,var(--bg))}
+/* The faint stars behind the page, drawn by floats.js. They stay on screen while the page scrolls; clip-path keeps them out of the footer. */
+.about{clip-path:inset(0)}.about .stars{z-index:0}
+.about #strand{position:absolute;left:0;top:0;pointer-events:none}
+.about section{position:relative}
+.about section>*:not(.axis){position:relative;z-index:1}
+.about h1:focus{outline:0}
+.about :is(h1,h2,h3),.a-recent li b{color:var(--title)}.about{--title:#c9b6ff}   /* every title of this page */
+.about p{margin:0;color:#e0d3ec;font-size:17px;max-width:52ch}
+.about img{width:100%;object-fit:cover}
+.about figure>img{border-radius:18px}
+.about figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+/* The DNA is one straight line down the middle, behind the photos. .axis marks its end, its place and its width for about.js.
+   Text stays out of the lane in the middle. */
+.about .axis{display:block;width:var(--dna);pointer-events:none}
+.about{--dna:88px;--lane:184px;--gap:clamp(110px,13vw,190px)}
+
+/* Opening */
+.a-open{height:100svh;min-height:560px;max-height:66vw}
+.about .a-photo{position:absolute!important;inset:0;width:108%;max-width:none;height:100%;object-position:50% 100%;mask-image:linear-gradient(#000 78%,transparent)}
+.a-open::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#1a0826f0,#1a0826c4 34%,#2a0f3a2e 56%,#2a0f3a00 70%),linear-gradient(#60226b38 80%,transparent)}
+.about .a-open .a-title{z-index:2;padding:clamp(88px,13vh,140px) var(--gut) 0}
+.about h1{font-size:clamp(44px,7.4vw,112px);letter-spacing:-.02em;line-height:.98}
+.about .a-title p{margin-top:clamp(12px,2vh,22px);font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#f6f1fa;max-width:56ch}
+
+/* How it started */
+.a-origin{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:center;max-width:1440px;margin:auto;padding:clamp(130px,15vw,210px) var(--gut) 0}
+.a-origin b{font:700 clamp(96px,14.5vw,216px)/.85 var(--head);letter-spacing:-.02em;text-align:right}
+.a-origin h2{font-size:clamp(28px,2.9vw,42px)}.a-origin p{margin-top:16px;max-width:44ch}
+
+/* Mission and vision */
+.a-aims{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);max-width:1440px;margin:auto;padding:var(--gap) var(--gut) 0;align-items:start}
+.a-aims>div:first-child{text-align:right}.a-aims>div:first-child p{margin-left:auto}
+.a-aims h2{font-size:clamp(32px,3.6vw,50px)}.about .a-aims p{margin-top:18px;font-size:clamp(17px,1.45vw,20px);max-width:36ch}
+
+/* Our fields: five pictures along the DNA, one on each side in turn, the title under each. The open one shows its text. */
+.a-fields{max-width:1440px;margin:auto;padding:var(--gap) var(--gut) 0;--pic:min(39vw,580px);--tall:calc(var(--pic)*.88 + 176px)}
+.a-fields>h2{max-width:calc(50% - var(--lane)/2);font-size:clamp(38px,5vw,68px);letter-spacing:-.02em}
+.a-fields ul{margin-top:clamp(24px,3vw,48px)}
+.field{position:relative;contain:layout;width:calc(50% - var(--lane)/2);height:var(--tall);margin-left:auto;padding-top:calc(var(--pic)*.88);text-align:center;cursor:pointer}
+.field:nth-child(even){margin-left:0}.field+.field{margin-top:calc(var(--tall)*-.47)}   /* the text has its place already, so opening moves nothing */
+/* the flat drawing, for screens without 3D */
+.art{position:absolute;left:50%;top:calc(var(--pic)*.43);box-sizing:border-box;width:calc(var(--pic)*.5);height:calc(var(--pic)*.5);padding:calc(var(--pic)*.065);translate:-50% -50%;overflow:visible;border-radius:50%;background:radial-gradient(circle at 40% 34%,#ffb3f866,#981d97a6 46%,#4b1360)}
+/* the 3D picture, drawn by fields3d.js */
+.field .solid{position:absolute;z-index:2;left:50%;top:calc(var(--pic)*-.07);width:var(--pic);height:var(--pic);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 26px 24px #12041f73)}
+.field:nth-child(3) .solid{top:calc(var(--pic)*-.14)}   /* the flasks reach lower than the rest */
+.use-3d .art{display:none}.field .solid{opacity:0;transition:opacity .6s}.field.in-3d .solid{opacity:1}
+.a-fields h3{position:relative;z-index:3;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em}
+.a-fields h3 button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.2;text-align:inherit;cursor:pointer}
+.about .field.open h3{opacity:1!important}
+.about .field .pod p{position:absolute;left:0;right:0;top:calc(var(--pic)*.88 + 52px);max-width:400px;margin:auto;font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:#fff;opacity:0;transition:opacity .35s}
+.about .field.open .pod p{opacity:1}
+/* the drawings */
+.art *{animation-play-state:paused}.live.open .art *{animation-play-state:running}
+.art .l{fill:none;stroke:#ffe9fd;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.art .thin{stroke-width:1.6;opacity:.65}.art .fill{fill:#ff9df62b}
+.art .b{fill:#ff9df6}.art .w{fill:#fff}
+.art .flow{fill:none;stroke:#ff9df6;stroke-width:3;stroke-linecap:round;stroke-dasharray:5 34;animation:flow 3.2s linear infinite}
+.sway{transform-origin:60px 60px;animation:sway 7s ease-in-out infinite}.sway .b,.tw{transform-box:fill-box;transform-origin:center;animation:beat 2.8s ease-in-out var(--d) infinite}
+.fing{animation:curl 4.4s ease-in-out var(--d) infinite}.tip{animation:curl 4.4s ease-in-out var(--d) infinite}.thumb{--d:.3s;animation-name:thumb}
+.liquid{fill:#e06be0a6;animation:wave 3.4s linear infinite}.bub{fill:#fff;opacity:0;animation:rise 3s ease-in var(--d) infinite}
+.leaf{transform-origin:60px 106px;animation:sway 5.5s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-78}}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}@keyframes beat{0%,100%{transform:scale(.8)}50%{transform:scale(1.25)}}
+@keyframes curl{0%,20%,100%{transform:none}55%,70%{transform:rotate(16deg) scaleY(.86)}}@keyframes thumb{0%,20%,100%{transform:none}55%,70%{transform:rotate(20deg)}}
+@keyframes wave{to{transform:translateX(60px)}}@keyframes rise{0%{opacity:0;transform:none}20%{opacity:.9}100%{opacity:0;transform:translateY(-30px)}}
+
+
+/* Awards: a wide photo that melts into the page on every side, with the title on top of its lower edge */
+.a-full{--high:min(70svh,49vw,660px);padding-top:clamp(220px,40vh,420px);--ink:#fff}
+.shot{width:min(calc(100% - var(--gut)*2),calc(var(--high)*1.8));height:var(--high);overflow:hidden;margin:auto;position:relative;mask-image:linear-gradient(#0000,#0000000d 4%,#0003 8%,#0000008c 13%,#000000d9 18%,#000 24%,#000 62%,#000000c7 71%,#0000006b 80%,#0000001f 89%,#0000 96%),linear-gradient(90deg,#0000,#0000000a 2%,#00000029 5%,#00000073 8%,#000000c7 11%,#000 15%,#000 85%,#000000c7 89%,#00000073 92%,#00000029 95%,#0000000a 98%,#0000);mask-composite:intersect}
+.about .a-full .shot img{display:block;width:100%;height:100%;object-position:50% 40%;filter:none}
+/* The edges take the purple of the page before they fade, so a white wall leaves no bright rim */
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 56% 64% at 50% 50%,#fff 62%,#b592dc 86%,#7446a6);mix-blend-mode:multiply}
+@media(min-width:761px){#tsyp13 .shot::after{background:radial-gradient(ellipse 52% 60% at 50% 48%,#fff 46%,#b592dc 77%,#7446a6)}}
+@media(hover:hover){.shot:hover img{transform:scale(1.025)}}
+.about .a-full h2{max-width:1440px;margin:calc(var(--high)*-.17) auto 0;padding:0 var(--gut);font-size:clamp(42px,6.2vw,92px);line-height:.94;letter-spacing:-.02em;text-align:center;opacity:1}
+.about .a-full h2 small{display:block;margin:18px 0 0;font-size:clamp(17px,1.7vw,24px);white-space:normal;letter-spacing:0;color:#ffd3fb}
+.cap{margin:clamp(20px,2.2vw,32px) auto 0;padding:0 var(--gut);text-align:center}.about .cap p{max-width:62ch;margin:14px auto 0;text-wrap:balance}   /* centred under the photo: about.js stops the DNA here */
+.about .a-full .year{font-size:22px;color:#ffd3fb;opacity:1}.about .a-full p{color:#f6ecfd;font-size:clamp(17px,1.35vw,19px)}
+
+/* The story. Years stay small, next to the DNA. */
+.about .year{display:block;font:600 17px/1 var(--ui);color:#ffc4fa}
+.about h2 small,.about h3 small{display:inline-block;font:600 17px/1 var(--ui);letter-spacing:0;color:#ffc4fa;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.moment img{transition:filter .8s,transform .7s cubic-bezier(.2,.7,.2,1)}.moment .year,.moment h2,.moment h3{transition:opacity .8s}
+.moment:not(.on) img{filter:grayscale(.85) brightness(.5)}
+.moment:not(.on) :is(.year,h2,h3){opacity:.55}
+.a-story,.a-big,.a-summer,.a-recent,.a-ahead{max-width:1440px;margin:auto;padding:var(--gap) var(--gut) 0}
+.a-story>h2,.a-summer h2,.a-recent>h2,.a-belong h2,.a-ahead h2{max-width:calc(50% - var(--lane)/2);font-size:clamp(38px,5vw,68px);letter-spacing:-.02em}
+.a-summer h2{max-width:none}
+
+/* Every photo sits in a frame: under the cursor it zooms in a little and its edge lights up */
+.about .ph{display:block;position:relative;overflow:hidden;border-radius:20px;transition:box-shadow .4s}
+.about .ph img{display:block;height:100%}
+.about .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #ffb3f8,inset 0 0 26px #ff9df680;opacity:0;transition:opacity .4s;pointer-events:none}
+@media(hover:hover){
+  .about .ph:hover img,.a-recent button:hover .ph img{transform:scale(1.045)}
+  .about .ph:hover::after{opacity:1}.about .ph:hover{box-shadow:0 0 34px #e48ce666}
+}
+
+/* The first editions, one on each side in turn. A line joins each year to the DNA. */
+.edition{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:center;margin-top:clamp(64px,8vw,116px)}
+.edition .ph{aspect-ratio:4/3}
+.edition h3{margin-top:16px;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em}.edition p{margin-top:14px}
+.edition .year{position:relative}
+.edition .year::before{content:"";position:absolute;top:50%;left:calc((var(--dna) - var(--lane))/2 + 8px);width:calc((var(--lane) - var(--dna))/2 - 22px);height:2px;background:#ffc4fa;transform-origin:0 50%;transition:transform .7s}
+.edition:not(.on) .year::before{transform:scaleX(0)}
+.edition:nth-of-type(even) .ph{order:2}.edition:nth-of-type(even)>div:last-child{text-align:right}.edition:nth-of-type(even) p{margin-left:auto}
+.edition:nth-of-type(even) .year::before{left:auto;right:calc((var(--dna) - var(--lane))/2 + 8px);transform-origin:100% 50%}
+
+/* The award and the Human Library: a large photo that passes in front of the DNA */
+.a-big{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.a-big .ph{aspect-ratio:3/2}
+.a-big h2{margin-top:16px;font-size:clamp(32px,3.7vw,54px);letter-spacing:-.02em}.a-big h2 small{display:block;margin:12px 0 0}.a-big p{margin-top:18px}
+/* Several editions: photos and texts lie on top of each other, and the chosen ones fade in */
+.about [data-editions] .ph img{position:absolute;inset:0;opacity:0;transition:opacity .5s,filter .8s,transform .7s cubic-bezier(.2,.7,.2,1)}.about [data-editions] .ph img.now{opacity:1}
+.versions{display:grid}.versions>[data-edition]{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.versions>.now{opacity:1;visibility:visible}
+.about .versions h2 small{white-space:normal;line-height:1.3}
+.picks{display:flex;gap:8px;margin-top:24px}
+.a-big.right{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}.a-big.right .ph{order:2}
+
+/* Summer School */
+.say{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:end}
+.say h2{margin-top:16px}.about .say .sub{margin-top:8px;font-size:20px;color:#ffc4fa}
+.track{display:flex;gap:16px;margin:clamp(28px,3.4vw,48px) 0 0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px}
+.track::-webkit-scrollbar{display:none}.track:focus-visible{outline:3px solid #ff9df6;outline-offset:4px}
+.track li{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.9fr 1fr;grid-template-rows:1fr 1fr;gap:16px;aspect-ratio:2.05}
+.track .ph{min-height:0}.track .ph:first-child{grid-row:1/3}
+.track .two{grid-template-columns:1.25fr 1fr}.track .two .ph{grid-row:1/3}.track .one .ph{grid-column:1/3}.track .one img{object-position:50% 30%}
+.on-photo{position:absolute;inset:auto 0 0;padding:110px clamp(18px,2.2vw,32px) clamp(18px,2vw,28px);background:linear-gradient(transparent,#1a0826d9 72%)}
+.track b{display:block;font:700 clamp(44px,5vw,76px)/.9 var(--head);letter-spacing:-.02em;color:#fff}.track span{display:block;margin-top:10px;font:600 17px var(--ui);color:#ffd9fb}.about .track p{margin-top:2px;color:#fff}
+/* the light of the award fades out above it */
+.a-summer{padding-top:clamp(260px,44vh,440px)}
+.steer{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);margin-top:18px}
+.steer>div{display:flex;flex-wrap:wrap;gap:8px}.steer>div:last-child{justify-content:flex-end}
+.steer button,.picks button{min-width:48px;height:48px;padding:0 16px;border:1px solid #ffffff4d;border-radius:24px;background:#2a0f3a;color:#fff;font:600 16px var(--ui);cursor:pointer}
+.steer button:hover,.picks button:hover{border-color:#fff}.steer [aria-current=true],.picks [aria-pressed=true]{background:#981d97;border-color:#981d97}.steer button:disabled{opacity:.35;cursor:default}
+
+/* Since 2024: small cards, a click opens the text */
+.a-recent ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin:clamp(28px,4vw,52px) 0 0;padding:0;list-style:none}
+.a-recent li button{display:flex;flex-direction:column;width:100%;height:100%;padding:0 0 20px;border:0;border-radius:20px;overflow:hidden;background:#35134a;color:#fff;text-align:left;cursor:pointer;transition:box-shadow .3s,transform .3s}
+.about .a-recent .ph{aspect-ratio:3/2;margin-bottom:20px;border-radius:0}.about .a-recent .ph:hover{box-shadow:none}.about .a-recent .ph::after{display:none}
+.a-recent li :is(.year,b,i){margin-inline:20px}.a-recent li b{margin-top:10px;font:700 clamp(20px,1.7vw,25px)/1.25 var(--head)}
+.a-recent li i{margin-top:auto;padding-top:14px;font:600 15px var(--ui);text-decoration:underline;text-underline-offset:5px}
+@media(hover:hover){.a-recent li button:hover{box-shadow:0 0 0 2px #ff9df6,0 0 50px #e48ce659;transform:translateY(-4px)}}
+.about .a-recent .row{justify-content:center;max-width:none;margin:clamp(28px,3vw,44px) 0 0;padding:0}.a-recent .btn{background:#2a0f3a}.a-recent .btn:hover{background:#981d97}
+.a-recent li button:focus-visible{outline:3px solid #ff9df6;outline-offset:3px}
+.about .a-recent dialog{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:24px;overflow:auto;background:#35134a;color:#fff}
+.a-recent dialog::backdrop{background:#0d0815d9}
+.a-recent dialog img{display:block;aspect-ratio:16/9;filter:none!important}.a-recent dialog>div{padding:26px clamp(20px,4vw,36px) 34px}
+.a-recent dialog :is(.year,h3){opacity:1!important}.a-recent dialog h3{margin:12px 0 14px;font-size:clamp(26px,3vw,36px)}
+#story-close{position:absolute;z-index:1;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#1a0826d9;color:#fff;font:400 28px/1 var(--ui);cursor:pointer}
+
+/* Looking ahead */
+.a-ahead{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:center}
+.a-ahead h2{max-width:none;text-align:right}.about .a-ahead p{font-size:clamp(17px,1.45vw,20px);max-width:40ch}
+
+/* Part of something bigger: a logo on the left of the DNA, its line on the right */
+.a-belong{max-width:1440px;margin:auto;padding:calc(var(--gap) + 20px) var(--gut) 0}
+.a-belong ul{display:grid;gap:clamp(40px,5vw,76px);margin-top:clamp(36px,4.5vw,64px)}
+.about .a-belong p{font-size:clamp(16px,1.25vw,18px);line-height:1.7;max-width:54ch}
+.a-belong li{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:center}
+/* The logos glow softly in their own shape, and come forward under the cursor */
+.a-belong a{justify-self:end;width:min(100%,320px);display:grid;justify-items:center;gap:10px;color:#fff;text-decoration:none;border-radius:8px;filter:drop-shadow(0 0 6px #ff9df62e);transition:transform .35s cubic-bezier(.2,.8,.3,1.3),filter .35s}
+.a-belong a b{font:700 clamp(19px,1.7vw,24px)/1.2 var(--head)}
+.about .a-belong img{width:100%;height:auto}.a-belong li:first-child a{width:clamp(130px,12.5vw,176px)}
+.a-belong a:is(:hover,:focus-visible){transform:scale(1.07);filter:drop-shadow(0 0 9px #ff9df666)}.a-belong a:active{transform:scale(1.02)}
+.a-belong a:focus-visible{outline:2px solid #ffb3f8;outline-offset:14px}
+@media(prefers-reduced-motion:reduce){.a-belong a{transition:none}.a-belong a:is(:hover,:focus-visible,:active){transform:none}}
+
+/* Join us: the DNA ends in the glowing point of the intro */
+.a-join{padding:clamp(70px,7vw,100px) var(--gut) clamp(90px,10vw,150px);text-align:center}
+.a-join .axis{height:clamp(150px,17vw,230px);margin:0 auto clamp(60px,6vw,84px)}
+.a-join h2{font-size:clamp(38px,5.4vw,74px);letter-spacing:-.02em}
+.about .a-join p{margin:18px auto 0;font-size:18px}.a-join .row{justify-content:center}
+
+@media(max-width:1100px){.about{--dna:72px;--lane:128px}.a-open{max-height:80vw}.track li{aspect-ratio:1.7}.steer{display:block}.steer>div:last-child{display:none}}
+/* room for the light to fade out */
+.about .a-belong{padding-top:clamp(240px,42vh,420px)}
+/* Phones: the DNA runs straight down the left side. Text is moved over, photos and cards pass in front of it. */
+@media(max-width:760px){
+  .about{--dna:30px;--side:calc(var(--gut) + 50px);--gap:110px}
+  .a-open{height:auto;max-height:none;min-height:0}
+  .about .a-title{padding-top:104px}
+  .about .a-photo{position:relative!important;height:auto;width:118%;max-width:none;margin:0 -9% 0;aspect-ratio:1937/960;mask-image:linear-gradient(transparent,#000 16%,#000 74%,transparent)}
+  .a-open{display:flex;flex-direction:column-reverse}.a-open::after{display:none}
+  .about h1{font-size:clamp(44px,13vw,64px)}
+  .a-origin{display:block;padding:100px var(--gut) 0 var(--side)}.a-origin b{display:block;text-align:left;font-size:112px;margin:0 0 26px -6px}
+  .a-aims{display:block;padding:90px var(--gut) 0 var(--side)}
+  .a-aims>div:first-child{text-align:left;margin-bottom:44px}.about .a-aims p{margin-left:0!important}
+  .a-fields{padding-left:var(--side);--pic:min(100vw - var(--side) - var(--gut),400px)}.a-fields>h2{max-width:none}
+  .field,.field+.field{width:auto;height:auto;margin:26px 0 0}.about .field .pod p{position:static;display:none;font-size:17px}.about .field .pod{position:static}.about .field.open .pod p{display:block;animation:name .5s}@keyframes name{from{opacity:0}}
+  .field{display:flex;flex-direction:column}.field h3{order:-1}
+  .a-full{padding-top:260px}.a-full{--high:84vw}.shot{width:100%;mask-image:linear-gradient(#0000,#0003 5%,#000000a6 11%,#000 18%,#000 64%,#000000b3 75%,#00000040 87%,#0000 97%)}.shot::after{background:linear-gradient(#7446a6,#fff 26%)}
+  .about .a-full h2{margin-top:-11vw;padding-left:var(--side);text-align:left}.cap{padding-left:var(--side);text-align:left}.about .cap p{margin:12px 0 0;text-wrap:wrap}
+  .a-story>h2,.a-recent>h2,.a-belong h2{max-width:none}
+  .moment:not(.on) img{filter:none}.moment img{transition:none}
+  .a-story>h2,.a-recent>h2,.edition>div:last-child,.a-big>div:last-child,.say{margin-left:50px}
+  .edition{display:block;margin-top:56px}.edition>div:last-child{margin-top:24px}
+  .edition:nth-of-type(even)>div:last-child{text-align:left}.edition:nth-of-type(even) p{margin-left:0}
+  .edition .year::before,.edition:nth-of-type(even) .year::before{left:-18px;right:auto;width:12px;transform-origin:0 50%}
+  .a-big{display:block}.a-big .ph{margin-bottom:24px}.a-summer{padding-top:280px}.say{display:block}.say>p{margin-top:16px}
+  .track li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:10px;aspect-ratio:auto;align-content:start}
+  .track .ph{aspect-ratio:1.2}.track .ph:first-child,.track .two .ph{grid-row:auto;grid-column:1/3}.track .two .ph{aspect-ratio:1.6}.track .one .ph:first-child{aspect-ratio:.8}
+  .on-photo{padding-top:70px}.about .track p{font-size:16px;line-height:1.4}
+  .a-recent ul{grid-template-columns:minmax(0,1fr);gap:16px}
+  .a-ahead{display:block;padding-left:var(--side)}.a-ahead h2{text-align:left;margin-bottom:18px}
+  .a-belong{padding-left:var(--side)}
+  .a-belong ul{grid-template-columns:minmax(0,1fr);gap:44px}.a-belong li{grid-template-columns:minmax(0,1fr);gap:16px}.a-belong a{justify-self:start;width:min(100%,240px)}.a-belong li:first-child a{width:116px}
+  .a-join{padding-left:var(--side);text-align:left}.a-join .axis{margin-left:-50px}.about .a-join p{margin-left:0}.a-join .row{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.about *{transition-duration:.01ms!important}.art *{animation:none!important}.bub{opacity:.8}}
+

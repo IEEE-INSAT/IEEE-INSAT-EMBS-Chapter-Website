@@ -1,0 +1,64 @@
+/* Contact section on Home, between "Connect, innovate, engineer" and the sponsors */
+.hello{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,22px) clamp(36px,7vw,110px);align-items:start;margin-top:-1px;padding:clamp(28px,3vw,44px) var(--gut) clamp(56px,7vw,110px);background:radial-gradient(ellipse 62% 44% at 0 50%,#4a1d63,transparent),#1a0826}
+.hello h2{font-size:clamp(52px,7.6vw,108px);letter-spacing:-.02em;line-height:.95}
+.hello>h2,.topics{grid-column:1/-1}
+#nerve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hello>*:not(#nerve){position:relative;z-index:1}
+/* The four neurons: the text of each one sits above its cell. The space below is for the axons, which join into the nerve beside the form. */
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:0;padding:0 0 clamp(62px,6.4vw,96px);border:0}
+.topics legend{padding:0;margin-bottom:clamp(22px,2.4vw,34px);font-size:18px;color:#e0d3ec}
+.hello .topics label{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;cursor:pointer}
+.topics label:nth-of-type(2){margin:26px 0 -26px}.topics label:nth-of-type(3){margin:6px 0 -6px}.topics label:nth-of-type(4){margin:36px 0 -36px}
+.topics input{position:absolute!important;width:1px!important;height:1px;margin:0;padding:0!important;opacity:0}
+.what{display:block}.topics b{display:block;font:700 clamp(19px,1.7vw,24px)/1.2 var(--head);transition:color .3s}.what span{display:block;margin-top:6px;font:400 15px/1.5 var(--ui);color:#cdbcdb}
+.cell{display:block;width:170px;max-width:100%;height:184px;flex:none}
+.topics label:hover b,.topics :checked+.what b{color:#ffb8f8}.topics :checked+.what span{color:#fff}
+.topics :focus-visible+.what b{outline:2px solid #fff;outline-offset:6px;border-radius:4px}
+.hello dl{display:grid;gap:26px}
+.hello dt,.hello form label{font:600 16px/1.4 var(--ui);color:var(--pink)}
+.hello dd{margin-top:4px;font-size:clamp(18px,1.5vw,21px);line-height:1.6}
+.hello dd a{text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:7px;overflow-wrap:anywhere}.hello dd a:hover{color:var(--lilac)}
+.hello form{display:grid;gap:22px;}
+.hello input,.hello textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid #eca6f480;border-radius:12px;background:#0d0618b3;color:#fff;font:400 17px/1.5 var(--ui)}
+.hello textarea{min-height:170px;resize:vertical}
+.hello input:hover,.hello textarea:hover{border-color:var(--pink)}
+.hello input:focus,.hello textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+.hello form p{margin:0;font-size:15px;color:var(--muted)}
+.hello textarea::placeholder{color:#a99bb8;opacity:1}
+/* The suggested text: gray in the message box, with the way to accept it on the line above */
+.message{position:relative}
+.hello #hello-use{position:absolute;top:-10px;right:0;min-height:44px;padding:0;background:none;color:var(--muted);font:400 15px/1.4 var(--ui)}.hello #hello-use:hover{color:#fff}
+#hello-use kbd{padding:2px 8px;border:1px solid #eca6f480;border-radius:6px;color:#fff;font:inherit;font-size:14px}
+#hello-use .touch{display:none;color:var(--pink);text-decoration:underline;text-underline-offset:5px}
+@media(hover:none){#hello-use .keys{display:none}#hello-use .touch{display:inline}}
+.hello button{justify-content:center;min-height:58px;border:0;font-size:18px;cursor:pointer}
+@media(max-width:900px){
+  .hello{grid-template-columns:minmax(0,1fr)}.hello-info{order:1;margin-top:34px}.hello form{padding-left:44px}
+  .topics{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:22px}.topics legend{margin-bottom:26px}
+  .hello .topics label{flex-direction:row-reverse;justify-content:flex-end;gap:18px;text-align:left;margin:0!important;min-height:84px}.cell{flex:none;width:84px;height:84px;margin-left:30px}.topics label:nth-of-type(even) .cell{margin:0 14px 0 44px}
+}
+
+@media(max-width:480px){.topics .what span{font-size:14px}.cell{margin-left:22px}.topics label:nth-of-type(even) .cell{margin:0 6px 0 34px}}
+
+/* How to join, just above: four steps on one strand, with the pink and white beads of the DNA */
+.how{overflow-x:clip;margin-top:-1px;padding:clamp(28px,3vw,44px) var(--gut) clamp(64px,7vw,110px);background:#1a0826}
+.how h2{margin:0;font-size:clamp(38px,4.9vw,74px);letter-spacing:-.02em;line-height:1.02}
+.how>p{margin:18px 0 0;font-size:18px;color:#e0d3ec}
+.how ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,4vw,60px) 0 0;padding:0;list-style:none;counter-reset:step}
+.how li{position:relative;padding:78px 32px 0 0;counter-increment:step}
+.how li::before{content:counter(step);position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0fb,#d765d8);color:#2a0f3a;font:700 21px/1 var(--head)}
+.how li:nth-child(even)::before{background:radial-gradient(circle at 35% 30%,#fff,#dcc3ea)}
+/* The neon line runs from the middle of one ball to the middle of the next. The light travels exactly one step per turn, so it passes from step to step without a jump. */
+.how li:not(:last-child)::after{content:"";position:absolute;left:26px;width:100%;top:24px;height:4px;border-radius:2px;background:repeating-linear-gradient(var(--flow,90deg),#6a35b8 0 10%,#9355ee 34%,#d9c2ff 45%,#9355ee 47%,#6a35b8 50%) 100% 100%/200% 200%;filter:drop-shadow(0 0 3px #8a4df0b3) drop-shadow(0 0 10px #7a3df099);animation:how-flow 2.6s linear infinite}
+@keyframes how-flow{to{background-position:0 0}}
+.how h3{margin:0;font:700 clamp(20px,1.8vw,25px)/1.25 var(--head)}
+.how li p{margin:8px 0 0;font-size:16px;line-height:1.6;color:#cdbcdb}
+.how li::before,.how h3,.how li p{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s,color .25s,text-shadow .35s}
+.how li h3{transform-origin:0 100%}.how li p{transform-origin:0 0}
+.how li:hover::before{transform:scale(1.16);box-shadow:0 0 0 6px #9355ee38,0 0 28px #8a4df0a6}
+.how li:hover h3{transform:scale(1.09);text-shadow:0 0 22px #a573ff80}
+.how li:hover p{transform:translateY(3px) scale(1.045);color:#fff}
+@media(max-width:900px){
+  .how ol{grid-template-columns:minmax(0,1fr)}.how li{min-height:104px;padding:10px 0 30px 76px}
+  .how li:not(:last-child)::after{--flow:180deg;left:24px;top:26px;width:4px;height:100%}   /* on phones the line runs down */
+}
+@media(prefers-reduced-motion:reduce){.how li:not(:last-child)::after{animation:none}.how li *,.how li::before{transition:none}}

@@ -1,9 +1,19 @@
 name: 🚀 DEPLOYING OUR WEBSITE!
 
+# Runs only when something is pushed to main.
+# It builds the site with Vite and uploads the dist folder to the same FTP server and folder as before.
+
 on:
   push:
     branches:
       - main
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   web-deploy:
@@ -12,23 +22,28 @@ jobs:
 
     steps:
       - name: 🚚 Get latest code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      - name: Use Node.js 14
-        uses: actions/setup-node@v2-beta
+      - name: Install pnpm
+        # The version comes from "packageManager" in package.json.
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
         with:
-          node-version: '14.18.3'
+          node-version: '24'
+          cache: 'pnpm'
 
       - name: 🔨 Build Project
         run: |
-          npm install
-          npm run build
-          
+          pnpm install --frozen-lockfile
+          pnpm build
+
       - name: 📂 deploy in ftp server
-        uses: SamKirkland/FTP-Deploy-Action@4.2.0
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ftp.smart-sfax.org
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
-          local-dir: ./build/
+          local-dir: ./dist/
           server-dir: /embs-insat.ieee.tn/

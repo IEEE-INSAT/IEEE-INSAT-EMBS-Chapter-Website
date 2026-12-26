@@ -1,0 +1,18 @@
+/* Sponsor slider. Change --speed to make it slower (bigger) or faster (smaller). */
+.sponsor-slider{--speed:70s;--size:1;overflow:hidden;color:#f4effa;background:#1a0826;padding:clamp(40px,5vw,72px) 0}
+.sponsor-slider h2{margin:0 0 28px;padding:0 max(6vw,20px);font:700 clamp(26px,3vw,36px)/1.2 var(--head)}
+.sponsor-track{display:flex;width:max-content;animation:sponsor-slide var(--speed) linear infinite}
+.sponsor-track:hover{animation-play-state:paused}
+.sponsor-track ul{display:flex;flex:none;justify-content:space-around;min-width:100vw;margin:0;padding:0;list-style:none}
+/* the box: dark at rest, near-white when the mouse is on it */
+.sponsor-track li{position:relative;flex:none;box-sizing:border-box;width:calc(210px*var(--size));height:calc(140px*var(--size));margin:0 calc(11px*var(--size));border:1px solid rgba(244,239,250,.14);border-radius:calc(22px*var(--size));background:rgba(13,6,24,.55);transition:background-color .3s ease,border-color .3s ease}
+.sponsor-track li:hover{background:#f3f2f6;border-color:#f3f2f6}
+/* two copies of each logo, one on top of the other: white, and original colors */
+.sponsor-track img{position:absolute;inset:0;margin:auto;max-width:none;width:calc(var(--w)*1px*var(--size));height:calc(var(--h)*1px*var(--size));transition:opacity .3s ease}
+.sponsor-track .white{opacity:.85}
+.sponsor-track .color,.sponsor-track li:hover .white{opacity:0}
+.sponsor-track li:hover .color{opacity:1}
+@keyframes sponsor-slide{to{transform:translateX(-50%)}}
+@media(max-width:760px){.sponsor-slider{--size:.76;--speed:55s}}
+/* Visitors who ask their device for less motion get a still row they can swipe */
+@media(prefers-reduced-motion:reduce){.sponsor-track{animation:none;width:auto;overflow-x:auto}.sponsor-track ul[aria-hidden]{display:none}}

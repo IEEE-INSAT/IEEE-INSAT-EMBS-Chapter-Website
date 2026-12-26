@@ -1,0 +1,17 @@
+/* Tailwind: only its theme and utility classes. Its reset (preflight) is left out on purpose,
+   because the design's own CSS below already sets the base styles and must look exactly the same. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* The design's CSS, unchanged, in the same order as in the approved design. */
+@import "./fonts.css";
+@import "./style.css";
+@import "./slider.css";
+@import "./about.css";
+@import "./contact.css";
+@import "./work.css";
+
+/* The lab journey on Home: its height follows the pace of the camera (src/home/pace.js), set by home/stage.js.
+   1900svh as in the design until the script sets it. ".flat .journey" (no 3D) still wins, being more specific. */
+.journey{height:calc(var(--screens, 19) * 100vh);height:calc(var(--screens, 19) * 100svh)}

@@ -1,77 +1,29 @@
 {
-  "name": "embs",
-  "version": "0.1.0",
+  "name": "embs-insat-website",
+  "version": "2.0.0",
   "private": true,
-  "homepage": "",
-  "dependencies": {
-    "@emotion/react": "^11.7.1",
-    "@mui/icons-material": "^5.3.0",
-    "@phuocng/react-pdf-viewer": "^1.7.0",
-    "@react-pdf-viewer/core": "^3.1.0",
-    "@react-pdf-viewer/default-layout": "^3.1.0",
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.3.2",
-    "@testing-library/user-event": "^7.1.2",
-    "animate.css": "^4.1.0",
-    "animate.css-react": "^1.0.0",
-    "aos": "^3.0.0-beta.6",
-    "babel-loader": "^8.2.4",
-    "bootstrap": "^4.5.0",
-    "framer-motion": "^2.6.6",
-    "google-map-react": "^2.0.8",
-    "google-maps-react": "^2.0.6",
-    "gsap": "^3.5.0",
-    "ios": "0.0.1",
-    "mdbreact": "^4.27.0",
-    "node-sass": "^4.14.1",
-    "normalize.css": "^8.0.1",
-    "pdfjs-dist": "^2.6.347",
-    "react": "^17.0.2",
-    "react-animated-css": "^1.2.1",
-    "react-bootstrap": "^1.3.0",
-    "react-dom": "^17.0.2",
-    "react-icons": "^3.11.0",
-    "react-image-gallery": "^1.0.8",
-    "react-pdf-viewer": "^0.1.0",
-    "react-router-dom": "^5.2.0",
-    "react-scripts": "3.4.1",
-    "react-slick": "^0.27.3",
-    "react-spring": "^8.0.27",
-    "react-typical": "^0.1.3",
-    "react-vertical-timeline-component": "^3.5.2",
-    "styled-components": "^5.1.1"
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
   },
+  "description": "Website of the IEEE EMBS INSAT Student Branch Chapter",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "photos": "node scripts/sort-photos.mjs"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "three": "0.160.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
-  "main": "index.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/EmnaCheniour/EMBS_2022.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/EmnaCheniour/EMBS_2022/issues"
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
   }
 }
